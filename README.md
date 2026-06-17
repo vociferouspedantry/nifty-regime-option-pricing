@@ -2,86 +2,90 @@
 
 ## Regime-Switching Binomial Trees vs Hidden-Markov Monte Carlo
 
-> "Indian volatility is political volatility translated into derivatives language."
+> *A quantitative derivatives pricing framework for Indian markets that explicitly models macroeconomic event risk, volatility regime transitions, and jump dynamics.*
 
-A quantitative derivatives pricing framework for Indian index options that explicitly models macroeconomic event risk, regime transitions, volatility clustering, and jump dynamics.
+This project develops and compares advanced option-pricing architectures for weekly NIFTY and BANKNIFTY derivatives under different market regimes.
 
-This project develops and compares two advanced pricing architectures for weekly NIFTY and BANKNIFTY options:
+Unlike traditional Black-Scholes models that assume constant volatility and continuous diffusion, this framework allows volatility, jump risk, and uncertainty to evolve dynamically across major Indian macroeconomic events.
 
-- Regime-Switching Cox-Ross-Rubinstein Binomial Trees
-- Hidden Markov Model Monte Carlo Simulation
-- GARCH(1,1) Volatility Clustering
-- Merton Jump Diffusion
-- Longstaff-Schwartz American Option Pricing
-- Volatility Surface Construction
-- Regime-Specific Greeks Analysis
+The project integrates:
 
-Unlike Black-Scholes, which assumes constant volatility and continuous diffusion, this framework allows volatility, jump risk, and market uncertainty to evolve across distinct macroeconomic regimes relevant to Indian financial markets.
+* Regime-Switching Binomial Trees
+* Hidden Markov Models (HMM)
+* GARCH Volatility Clustering
+* Merton Jump Diffusion
+* Longstaff-Schwartz Monte Carlo
+* Volatility Surface Construction
+* Event-Driven Derivatives Pricing
+* Greeks Analysis
 
 ---
 
-## Motivation
+# Motivation
 
-Weekly NIFTY options are uniquely sensitive to scheduled macroeconomic events:
+Weekly index options in India often trade around periods of heightened uncertainty:
 
-- RBI Monetary Policy Committee meetings
-- Union Budget announcements
-- Election result periods
-- Geopolitical shocks
-- Currency and oil price uncertainty
+* RBI Monetary Policy Committee meetings
+* Union Budget announcements
+* Election result periods
+* Geopolitical shocks
+* High India VIX environments
 
-Traditional Black-Scholes pricing treats every week identically.
+Market participants intuitively price these risks.
 
-Market participants know this is unrealistic.
+Classical Black-Scholes does not.
 
-This project attempts to model what traders actually price:
+This project attempts to quantify how event-driven uncertainty propagates into:
 
-**event-driven uncertainty.**
+* option prices,
+* implied volatility surfaces,
+* volatility smiles,
+* Greeks,
+* and early exercise decisions.
 
 ---
 
 # Research Questions
 
-1. How much do weekly ATM option premia deviate from Black-Scholes during event weeks?
+1. How much do weekly ATM option premiums deviate from Black-Scholes during event weeks?
 
-2. Does a regime-switching binomial tree systematically differ from HMM Monte Carlo pricing?
+2. Do regime-switching binomial trees produce materially different valuations than HMM Monte Carlo models?
 
-3. How does BANKNIFTY's sensitivity to monetary policy create measurable early-exercise value?
+3. How does policy uncertainty affect implied volatility surfaces?
 
-4. How do implied volatility smiles evolve across macroeconomic regimes?
+4. How do volatility smiles evolve across market regimes?
 
-5. What happens to Greeks when volatility becomes regime-dependent?
+5. What role does volatility clustering play in short-dated index option pricing?
 
 ---
 
 # Model Architecture
 
-## 1. Regime-Switching Binomial Tree
+## Regime-Switching Binomial Tree
 
-The standard Cox-Ross-Rubinstein framework is extended with:
+Extension of the Cox-Ross-Rubinstein framework incorporating:
 
-- Hidden Markov regime transitions
-- Time-varying volatility
-- Ornstein-Uhlenbeck volatility evolution
-- Event-driven jump multipliers
-- Regime-specific risk-neutral probabilities
-- American early exercise logic
+* Time-varying volatility
+* Regime-dependent transition probabilities
+* Event-specific shocks
+* American early exercise
+* Regime persistence
 
-### Regimes
+### Market Regimes
 
-| Regime | Annual Volatility |
-|----------|----------|
-| Calm Week | 14% |
-| RBI MPC Week | 22% |
-| Union Budget | 31% |
-| Election Period | 26% |
-| Geopolitical Shock | 28% |
+| Regime             | Description                   |
+| ------------------ | ----------------------------- |
+| Calm Week          | Normal Market Conditions      |
+| RBI MPC Week       | Monetary Policy Announcements |
+| Union Budget       | Fiscal Event Risk             |
+| Election Results   | Political Uncertainty         |
+| Geopolitical Shock | External Event Risk           |
 
 ---
 
-## 2. Hidden-Markov Monte Carlo
+## Hidden-Markov Monte Carlo
 
-The Monte Carlo engine combines:
+The simulation engine combines:
 
 ### Hidden Markov Model
 
@@ -89,170 +93,230 @@ Captures transitions between volatility states.
 
 ### GARCH(1,1)
 
-Captures volatility clustering observed in Indian equity markets.
+Models volatility clustering observed in Indian equity markets.
 
 ### Jump Diffusion
 
-Models discrete event shocks around policy announcements and elections.
+Introduces discontinuous price movements around event windows.
 
 ### Longstaff-Schwartz Regression
 
-Used for American-style BANKNIFTY option valuation.
+Used for American option valuation and early exercise estimation.
 
 ---
 
 # Key Findings
 
-## 1. Event Weeks Matter More Than Black-Scholes Assumes
+## 1. Event Risk Commands Significant Premiums
 
-Weekly ATM option premiums increase substantially during event regimes.
+Weekly ATM options experience substantial valuation increases during event regimes.
 
-Observed increases ranged from approximately:
-
-- +52% during RBI weeks
-- +112% during Budget periods
-
-relative to calm market conditions.
-
-This suggests a significant underpricing bias when using constant-volatility models.
+Budget announcements, RBI decisions, and election periods generate materially higher option premiums than calm market environments.
 
 ---
 
-## 2. Implied Volatility Is Regime-Dependent
+## 2. Black-Scholes Understates Event-Driven Uncertainty
 
-Volatility surfaces shift dramatically across regimes.
+Constant-volatility assumptions fail to capture:
 
-Budget and Geopolitical regimes exhibit:
+* volatility clustering,
+* jump risk,
+* and regime persistence.
 
-- Elevated volatility levels
-- Steeper volatility smiles
-- Stronger downside skew
-
-The entire surface becomes upward-shifted as uncertainty increases.
+Both regime-switching trees and HMM Monte Carlo models consistently generate higher valuations during uncertainty periods.
 
 ---
 
-## 3. Political Risk Produces Asymmetric Pricing
+## 3. Volatility Smiles Become Steeper During Event Regimes
 
-Negative policy surprises generate stronger pricing responses than positive surprises.
+Implied volatility surfaces exhibit:
 
-The framework consistently produces:
+* stronger downside skew,
+* elevated term structures,
+* and pronounced smile effects
 
-- Higher put implied volatility
-- Stronger downside skew
-- Larger left-tail jump premiums
-
-particularly during RBI and geopolitical regimes.
+during high-uncertainty environments.
 
 ---
 
-## 4. BANKNIFTY Exhibits Meaningful Early-Exercise Value
+## 4. BANKNIFTY Exhibits Higher Sensitivity
 
-Unlike NIFTY options, BANKNIFTY displays measurable early-exercise premium due to:
+BANKNIFTY options demonstrate greater responsiveness to:
 
-- Rate sensitivity
-- Banking sector leverage
-- Monetary policy transmission
+* interest rate expectations,
+* monetary policy changes,
+* and financial sector uncertainty.
 
-This premium becomes most pronounced around RBI decision windows.
+This creates measurable divergence relative to NIFTY pricing.
 
 ---
 
 ## 5. Volatility Clustering Matters
 
-Monte Carlo simulations incorporating GARCH effects frequently produce different valuations than pure regime-switching trees.
-
-This demonstrates that:
-
-- Event risk alone is insufficient
-- Volatility persistence contributes materially to option pricing
-
----
-
-## 6. Regime Persistence Creates Predictable Risk Structures
-
-The Hidden Markov transition matrix implies:
-
-- Markets spend roughly 62% of time in calm states
-- Approximately 38% of trading days occur in elevated uncertainty regimes
-
-This persistence creates systematic patterns in option mispricing and implied volatility behaviour.
+GARCH-based simulations show that volatility persistence contributes materially to option valuation beyond simple event shocks.
 
 ---
 
 # Visualizations
 
-The project includes:
+## Figure 1 — Regime Pricing Comparison
 
-### Regime Pricing Comparison
-
-Comparison of:
-
-- Black-Scholes
-- Regime-Switching Binomial Tree
-- HMM Monte Carlo
-
-across all volatility states.
-
----
-
-### Volatility Smile Dynamics
-
-Regime-specific:
-
-- Smile
-- Skew
-- Term Structure
-
-visualizations.
-
----
-
-### Local Volatility Surface Heatmaps
+![Regime Pricing Comparison](Nifty1.png)
 
 Comparison of:
 
-- Calm periods
-- RBI weeks
-- Budget weeks
-- Election periods
-- Geopolitical shocks
+* Black-Scholes
+* Regime-Switching Binomial Tree
+* HMM Monte Carlo
+
+across all market regimes.
 
 ---
 
-### NIFTY vs BANKNIFTY Analysis
+## Figure 2 — Volatility Smile Dynamics
 
-Comparison of:
+![Volatility Smile Dynamics](Nifty2.png)
 
-- European pricing
-- American pricing
-- Early exercise premium
+Regime-specific analysis of:
 
-across all regimes.
+* Volatility Smile
+* Volatility Skew
+* Term Structure
+
+across different maturities.
+
+---
+
+## Figure 3 — Local Volatility Surface
+
+![Local Volatility Surface](Nifty3.png)
+
+Heatmap visualization of implied volatility behaviour under changing market conditions.
+
+---
+
+## Figure 4 — NIFTY vs BANKNIFTY Divergence
+
+![NIFTY vs BANKNIFTY Divergence](Nifty4.png)
+
+Comparative analysis of:
+
+* Index-level option pricing
+* Sector concentration effects
+* Policy sensitivity
+
+---
+
+## Figure 5 — Simulated Price Paths
+
+![Simulated Price Paths](Nifty5.png)
+
+Hidden-Markov Monte Carlo simulation of representative NIFTY price paths across regimes.
+
+---
+
+## Figure 6 — Greeks Analysis
+
+![Greeks Analysis](Nifty6.png)
+
+Sensitivity analysis of:
+
+* Delta
+* Gamma
+* Theta
+* Vega
+
+under regime-dependent volatility assumptions.
+
+---
+
+## Figure 7 — Regime Transition Behaviour
+
+![Regime Transitions](Nifty7.png)
+
+Visualization of volatility state transitions and persistence dynamics.
+
+---
+
+## Figure 8 — Summary Dashboard
+
+![Summary Dashboard](Nifty8.png)
+
+Integrated overview of pricing, volatility, regime behaviour, and model outputs.
 
 ---
 
 # Technology Stack
 
-### Quantitative Finance
+## Quantitative Finance
 
-- Hidden Markov Models
-- GARCH(1,1)
-- Merton Jump Diffusion
-- Longstaff-Schwartz Monte Carlo
-- Regime Switching Models
-- Binomial Trees
-- Greeks Analysis
+* Regime-Switching Models
+* Hidden Markov Models
+* GARCH(1,1)
+* Merton Jump Diffusion
+* Longstaff-Schwartz Monte Carlo
+* Binomial Trees
+* Implied Volatility Surface Construction
+* Greeks Analysis
 
-### Programming
+## Programming
 
-- Python
-- NumPy
-- Pandas
-- SciPy
-- Matplotlib
-- ReportLab
+* Python
+* NumPy
+* Pandas
+* SciPy
+* Matplotlib
+* ReportLab
 
 ---
 
 # Repository Structure
+
+```plaintext
+india-event-driven-options-pricing/
+
+├── nifty_options_engine.py
+├── nifty_report.py
+├── nifty_viz.py
+
+├── NIFTY_Options_Regime_Pricing_Report.pdf
+
+├── Nifty1.png
+├── Nifty2.png
+├── Nifty3.png
+├── Nifty4.png
+├── Nifty5.png
+├── Nifty6.png
+├── Nifty7.png
+├── Nifty8.png
+
+├── requirements.txt
+├── README.md
+└── LICENSE
+```
+
+---
+
+# Future Extensions
+
+Potential improvements include:
+
+* Live NSE option-chain calibration
+* India VIX forecasting module
+* Heston stochastic volatility framework
+* Local volatility calibration
+* Real-time macro event integration
+* Machine learning based regime detection
+* Interactive derivatives dashboard
+
+---
+
+# Author
+
+**Sahej Verma**
+
+Madras School of Economics
+
+Research Interests:
+Derivatives • Quantitative Finance • Asset Pricing • Risk Analytics • Financial Econometrics
+
